@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Елизавета Нурдаева | Репетитор английского языка</title>
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- 1. Основные настройки --- */
+        :root {
+            --primary-teal: #20B2AA; /* Бирюзовый (как на референсе) */
+            --accent-orange: #FF7F50; /* Оранжевый */
+            --bg-sky: #E0F7FA;
+            --text-dark: #333333;
+            --text-grey: #555555;
+            --white: #ffffff;
+            --font-head: 'Montserrat', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background-color: var(--bg-sky); /* Светло-голубой фон для всего сайта */
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-head);
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-family: var(--font-head);
+            cursor: pointer;
+            text-align: center;
+            border: none;
+            transition: background 0.3s, transform 0.2s;
+            font-size: 1rem;
+        }
+
+        .btn-orange {
+            background-color: var(--accent-orange);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(255, 127, 80, 0.3);
+        }
+
+        .btn-orange:hover {
+            background-color: #ff6347;
+            transform: translateY(-2px);
+        }
+
+        .btn-teal {
+            background-color: var(--primary-teal);
+            color: var(--white);
+        }
+
+        .btn-teal:hover {
+            background-color: #179b94;
+        }
+
+        /* --- 2. Шапка (Header) --- */
+        header {
+            padding: 20px 0;
+            background: rgba(255, 255, 255, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-head);
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary-teal);
+            letter-spacing: -0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: var(--accent-orange);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--primary-teal);
+        }
+
+        /* --- 3. Первый экран (Hero Section) --- */
+        .hero {
+            padding: 60px 0 100px;
+            position: relative;
+            background: linear-gradient(180deg, var(--bg-sky) 0%, #ffffff 100%);
+        }
+
+        .hero-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem; /* Крупный заголовок */
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .hero-text span {
+            color: var(--primary-teal);
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: var(--text-grey);
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Рамка для фото как на референсе */
+        .photo-frame {
+            width: 100%;
+            max-width: 550px;
+            height: 400px;
+            /* Заглушка, если картинка не прогрузится */
+            background-color: #ddd; 
+            border: 12px solid var(--primary-teal); /* Толстая бирюзовая рамка */
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Декоративные элементы (статичные) */
+        .deco-img-top {
+            position: absolute;
+            top: -40px;
+            left: -30px;
+            width: 120px;
+            height: 80px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 3;
+        }
+        
+        .deco-img-top img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- 4. Блок Тест --- */
+        .cta-test {
+            background-color: var(--primary-teal);
+            padding: 50px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .cta-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .cta-icon {
+            font-size: 3rem;
+            background: rgba(255,255,255,0.2);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .cta-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary-teal);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+        }
+        
+        .btn-white:hover {
+            background: #f0f0f0;
+        }
+
+        /* --- 5. Курсы --- */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-teal);
+        }
+        
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-grey);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .course-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-top: 6px solid var(--accent-orange);
+        }
+
+        .course-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .course-list li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .course-list li::before {
+            content: '✓';
+            color: var(--accent-orange);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* --- 6. Преимущества --- */
+        .bg-white {
+            background-color: white;
+        }
+
+        .adv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .adv-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .adv-icon {
+            font-size: 1.8rem;
+            color: var(--primary-teal);
+            background: var(--bg-sky);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .adv-text h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .adv-text p {
+            font-size: 0.95rem;
+            color: var(--text-grey);
+        }
+
+        /* --- 7. Отзывы --- */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #444;
+        }
+
+        .review-author {
+            font-weight: 700;
+            color: var(--primary-teal);
+            border-left: 3px solid var(--accent-orange);
+            padding-left: 10px;
+        }
+
+        /* --- 8. Цены --- */
+        .pricing {
+            background-color: #f9fdfd;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .price-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .price-card.featured {
+            border: 3px solid var(--accent-orange);
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(255, 127, 80, 0.1);
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-orange);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .price-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .price-cost {
+            font-size: 2.2rem;
+            color: var(--primary-teal);
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .price-desc {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        /* --- 9. Обо мне --- */
+        .about-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-teal);
+        }
+
+        .about-list {
+            margin-top: 20px;
+        }
+        
+        .about-list li {
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        /* Статичные изображения в "Обо мне" */
+        .collage-container {
+            flex: 1;
+            position: relative;
+            height: 450px;
+        }
+
+        .collage-main {
+            width: 80%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            position: absolute;
+            right: 0;
+            top: 0;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 1;
+        }
+
+        .collage-deco-1 {
+            position: absolute;
+            left: 0;
+            bottom: 30px;
+            width: 180px;
+            height: 180px;
+            border-radius: 15px;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            z-index: 2;
+        }
+        
+        .collage-deco-icon {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--accent-orange);
+            opacity: 0.8;
+            z-index: 0;
+        }
+
+        /* --- 10. Форма --- */
+        .contact-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-teal) 0%, #179b94 100%);
+            color: white;
+            position: relative;
+        }
+
+        .form-wrapper {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            color: var(--text-dark);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+        
+        .form-title {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+        }
+
+        /* --- 11. Footer --- */
+        footer {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-item h4 {
+            color: var(--primary-teal);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-item a {
+            color: #bdc3c7;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .footer-item a:hover {
+            color: var(--accent-orange);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* Адаптив (Mobile) */
+        @media (max-width: 900px) {
+            .hero-wrapper {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            .photo-frame {
+                height: 300px;
+            }
+            .about-wrapper {
+                flex-direction: column-reverse;
+            }
+            .collage-container {
+                width: 100%;
+                height: 350px;
+            }
+            nav ul {
+                display: none; /* Для упрощения в демо скрываем меню */
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">Елизавета Нурдаева</div>
+            <nav>
+                <ul>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#advantages">Преимущества</a></li>
+                    <li><a href="#reviews">Отзывы</a></li>
+                    <li><a href="#price">Цены</a></li>
+                    <li><a href="#about">Обо мне</a></li>
+                </ul>
+            </nav>
+            <a href="#contact" class="btn btn-orange" style="display: none; @media(min-width:900px){display:inline-block;}">Записаться</a>
+            <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+        </div>
+    </header>
+
+    <!-- Первый экран (Hero) -->
+    <section class="hero">
+        <div class="container hero-wrapper">
+            <!-- Левая часть: Текст -->
+            <div class="hero-text">
+                <!-- Мелкий декоративный элемент сверху (как на референсе) -->
+                <div style="margin-bottom: 10px; display: inline-block;">
+                     <i class="fas fa-cloud" style="color: var(--primary-teal); font-size: 2rem; opacity: 0.3;"></i>
+                </div>
+                
+                <h1>Английский язык, <br>который <br><span>работает на вас</span></h1>
+                <p>Онлайн в группах и индивидуально. Преодолейте языковой барьер с персональным репетитором. Гибкий график, интересные уроки и реальный прогресс.</p>
+                <a href="#contact" class="btn btn-orange">Записаться на пробный урок</a>
+            </div>
+
+            <!-- Правая часть: Фото с рамкой -->
+            <div class="hero-image">
+                <!-- Декоративное фото сверху слева (как на макете) -->
+                <div class="deco-img-top">
+                    <img src="https://images.unsplash.com/photo-1506452305024-9d3f02d1c9b5?auto=format&fit=crop&w=300&q=80" alt="Sky balloons">
+                </div>
+
+                <!-- Основная рамка -->
+                <div class="photo-frame">
+                    <!-- Заглушка фото (Класс с учениками или репетитор) -->
+                    <img src="elizaveta.jpg" alt="Елизавета Нурдаева">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок Тест -->
+    <section class="cta-test">
+        <div class="container cta-content">
+            <div class="cta-icon"><i class="fas fa-clipboard-check"></i></div>
+            <div class="cta-text">
+                <h3>Не уверены в своём уровне? Это нормально!</h3>
+                <p>Предлагаю пройти бесплатный тест для определения текущего уровня знаний.</p>
+            </div>
+            <a href="#" class="btn btn-white">Пройти бесплатный тест</a>
+        </div>
+    </section>
+
+    <!-- Курсы -->
+    <section id="services" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Курсы, которые помогут вам достичь цели</h2>
+                <p>Занятия проходят в Zoom. Вы получаете 100% моего внимания и программу, адаптированную под ваши нужды.</p>
+            </div>
+            <div class="courses-grid">
+                <!-- Карточка Взрослые -->
+                <div class="course-card">
+                    <h3>Для взрослых</h3>
+                    <ul class="course-list">
+                        <li><strong>Beginner (A1):</strong> Начнем с самых основ</li>
+                        <li><strong>Elementary (A2):</strong> Уверенное повседневное общение</li>
+                        <li>Преодоление языкового барьера</li>
+                        <li>Английский для путешествий и работы</li>
+                    </ul>
+                </div>
+                <!-- Карточка Дети -->
+                <div class="course-card">
+                    <h3>Для детей (6-14 лет)</h3>
+                    <ul class="course-list">
+                        <li><strong>Starter:</strong> Игровой формат для самых маленьких</li>
+                        <li><strong>Junior:</strong> Помощь со школьной программой</li>
+                        <li>Подготовка к олимпиадам и экзаменам</li>
+                        <li>Увлекательные материалы (видео, игры)</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#contact" class="btn btn-orange">Подобрать программу</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section id="advantages" class="section bg-white">
+        <div class="container">
+            <div class="section-header">
+                <h2>Почему учиться со мной комфортно?</h2>
+            </div>
+            <div class="adv-grid">
+                <div class="adv-item">
+                    <div class="adv-icon"><i class="fas fa-globe"></i></div>
+                    <div class="adv-text">
+                        <h4>Доступно</h4>
+                        <p>Только ноутбук и интернет. Занимайтесь из любого места.</p>
+                    </div>
+                </div>
+                <div class="adv-item">
+                    <div class="adv-icon"><i class="fas fa-user-edit"></i></div>
+                    <div class="adv-text">
+                        <h4>Персонально</h4>
+                        <p>Программа, основанная на ваших целях и интересах.</p>
+                    </div>
+                </div>
+                <div class="adv-item">
+                    <div class="adv-icon"><i class="fas fa-home"></i></div>
+                    <div class="adv-text">
+                        <h4>Комфортно</h4>
+                        <p>Учитесь в любимой домашней обстановке без стресса.</p>
+                    </div>
+                </div>
+                <div class="adv-item">
+                    <div class="adv-icon"><i class="fas fa-video"></i></div>
+                    <div class="adv-text">
+                        <h4>Регулярно</h4>
+                        <p>Пропустили урок? Всегда есть запись и материалы.</p>
+                    </div>
+                </div>
+                <div class="adv-item">
+                    <div class="adv-icon"><i class="fas fa-comment-dots"></i></div>
+                    <div class="adv-text">
+                        <h4>Эффективно</h4>
+                        <p>80% урока — это разговорная практика.</p>
+                    </div>
+                </div>
+                <div class="adv-item">
+                    <div class="adv-icon"><i class="fas fa-heart"></i></div>
+                    <div class="adv-text">
+                        <h4>Надежно</h4>
+                        <p>Я ваш постоянный наставник и заинтересована в вашем успехе.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section id="reviews" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Меня рекомендуют друзьям</h2>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <p class="review-text">"Занимаемся с ребёнком дополнительным английским. Раньше был страх говорить, но с Елизаветой он пропал. Успехи в написании слов и чтении очевидны уже через пару месяцев!"</p>
+                    <div class="review-author">Ольга Кудрявцева</div>
+                </div>
+                <div class="review-card">
+                    <p class="review-text">"Сын занимается уже год. Очень нравится индивидуальный подход и любовь Елизаветы к детям. Она очень легко находит с ними контакт и уроки проходят в удовольствие."</p>
+                    <div class="review-author">Ольга М.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Цены -->
+    <section id="price" class="section pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Прозрачные цены</h2>
+                <p>Выберите удобный формат оплаты</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <div>
+                        <div class="price-title">Пробный урок</div>
+                        <div class="price-cost">0 ₽</div>
+                        <div class="price-desc">30 минут. Знакомство и тестирование.</div>
+                    </div>
+                    <button class="btn btn-teal">Записаться</button>
+                </div>
+                <div class="price-card">
+                    <div>
+                        <div class="price-title">Разовое занятие</div>
+                        <div class="price-cost">1 450 ₽</div>
+                        <div class="price-desc">60 минут. Оплата за каждый урок.</div>
+                    </div>
+                    <button class="btn btn-teal">Выбрать</button>
+                </div>
+                <div class="price-card featured">
+                    <span class="badge">-10% ВЫГОДНО</span>
+                    <div>
+                        <div class="price-title">4 урока</div>
+                        <div class="price-cost">4 800 ₽</div>
+                        <div class="price-desc">Экономия 1000 ₽. Идеально для старта.</div>
+                    </div>
+                    <button class="btn btn-orange">Купить</button>
+                </div>
+                <div class="price-card">
+                    <span class="badge" style="background-color: var(--primary-teal)">-22%</span>
+                    <div>
+                        <div class="price-title">8 уроков</div>
+                        <div class="price-cost">6 800 ₽</div>
+                        <div class="price-desc">Экономия 2600 ₽. Для серьезного настроя.</div>
+                    </div>
+                    <button class="btn btn-teal">Купить</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Обо мне -->
+    <section id="about" class="section bg-white">
+        <div class="container about-wrapper">
+            <!-- Статичный коллаж изображений -->
+            <div class="collage-container">
+                <i class="fas fa-umbrella collage-deco-icon"></i>
+                <img src="elizaveta1.jpg" alt="Елизавета Нурдаева" class="collage-main">
+                <img src="book.jpg" alt="Books surreal" class="collage-deco-1">
+            </div>
+
+            <div class="about-text" style="flex: 1;">
+                <h2>Давайте знакомиться!</h2>
+                <p>Я — <strong>Елизавета Нурдаева</strong>, преподаватель английского с 5-летним опытом. Я не просто учу грамматике, я помогаю вам начать говорить и понимать речь.</p>
+                <p style="margin-top: 15px;">Моя миссия: превратить изучение английского из скучной школьной обязанности в любимое хобби. Я создаю на уроках атмосферу безопасности, где ошибки — это нормальная часть процесса обучения.</p>
+             <ul class="about-list">
+    <li><i class="fas fa-check" style="color:var(--accent-orange); margin-right:8px;"></i> Опыт работы более 5 лет +</li>
+    <li><i class="fas fa-check" style="color:var(--accent-orange); margin-right:8px;"></i> Высшее образование: РУДН </li>
+    <li><i class="fas fa-check" style="color:var(--accent-orange); margin-right:8px;"></i> Сертификаты Young Learners, DELTA course Module 1</li>
+    <li><i class="fas fa-check" style="color:var(--accent-orange); margin-right:8px;"></i> Диплом переводчика в сфере проф. коммуникации</li>
+    <li><i class="fas fa-check" style="color:var(--accent-orange); margin-right:8px;"></i> Автор проекта <a href="https://go.2gis.com/G0uij" target="_blank" style="color: #20B2AA; text-decoration: underline;">"Wonder English"</a> английский для детей в Библиотеке №260 </li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма связи -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 10px;">Начните свой путь к свободному английскому</h2>
+            <p style="text-align: center; margin-bottom: 40px; opacity: 0.9;">Заполните форму, и я свяжусь с вами в ближайшее время</p>
+            
+            <div class="form-wrapper">
+                <form>
+                    <div class="form-title">Заявка на обучение</div>
+                    <div class="form-group">
+                        <label>Ваше имя *</label>
+                        <input type="text" class="form-control" placeholder="Иван" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" class="form-control" placeholder="mail@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон / Telegram *</label>
+                        <input type="tel" class="form-control" placeholder="+7 (999) 000-00-00" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Цель обучения</label>
+                        <select class="form-control">
+                            <option>Для себя</option>
+                            <option>Для работы</option>
+                            <option>Для путешествий</option>
+                            <option>Для ребенка</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Комментарий</label>
+                        <textarea class="form-control" rows="3" placeholder="Ваш текущий уровень, удобное время..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-orange" style="width: 100%;">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-item">
+                    <h4>Контакты</h4>
+                    <p style="color:#bdc3c7; margin-bottom:10px;">Елизавета Нурдаева</p>
+                    <a href="mailto:ea.nurdaeva@gmail.com"><i class="fas fa-envelope"></i> ea.nurdaeva@gmail.com</a>
+                    <a href="tel:+79261379157"><i class="fas fa-phone"></i> +7 926 137 9157</a>
+                    <a href="https://t.me/Elizaveta_Nurdaeva" target="_blank"><i class="fab fa-telegram"></i>@Elizaveta_Nurdaeva</a>
+                </div>
+                <div class="footer-item">
+                    <h4>Меню</h4>
+                    <a href="#services">Услуги</a>
+                    <a href="#advantages">Преимущества</a>
+                    <a href="#reviews">Отзывы</a>
+                    <a href="#about">Обо мне</a>
+                </div>
+                <div class="footer-item">
+                    <h4>Информация</h4>
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Договор оферты</a>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2025 Елизавета Нурдаева. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
